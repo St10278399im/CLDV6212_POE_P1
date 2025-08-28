@@ -1,0 +1,54 @@
+﻿@model AbCRetailers.Models.ViewModels.HomeViewModel
+@{
+    ViewData["Title"] = "Home";
+}
+
+<div class="container mt-4">
+    <h2>Welcome to AbCRetailers</h2>
+
+    <div class="row my-4">
+        <div class="col-md-4">
+            <div class="card text-bg-light mb-3">
+                <div class="card-header">Customers</div>
+                <div class="card-body">
+                    <h5 class="card-title">@Model.CustomerCount</h5>
+                    <p class="card-text">Total registered customers.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card text-bg-light mb-3">
+                <div class="card-header">Products</div>
+                <div class="card-body">
+                    <h5 class="card-title">@Model.ProductCount</h5>
+                    <p class="card-text">Available products in store.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card text-bg-light mb-3">
+                <div class="card-header">Orders</div>
+                <div class="card-body">
+                    <h5 class="card-title">@Model.OrderCount</h5>
+                    <p class="card-text">Total orders processed.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <h3 class="mb-3">Featured Products</h3>
+    <div class="row">
+        @foreach (var product in Model.FeaturedProducts.Take(4))
+        {
+            <div class="col-md-3">
+                <div class="card mb-3">
+                    <img src="@product.ImageUrl" class="card-img-top" alt="@product.ProductName" />
+                    <div class="card-body">
+                        <h5 class="card-title">@product.ProductName</h5>
+                        <p class="card-text">$@product.Price</p>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>
